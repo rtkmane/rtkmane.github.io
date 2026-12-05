@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rithik Harikumar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* VOICE refined personal site: composed, unhurried, like a well-made field journal
+   IDEA a climb from valley to summit, logged by a brass altimeter on the side
+   PICTURE rithik's mountain photo as the opening plate, ridgelines between sections, his own photos as section grounds
+   COLOUR white and mist, deep forest green, slate blue, a brass accent used sparingly
+   TYPE Cormorant Garamond for display, Inter light/regular for text
+   LAYOUT photo hero with name set large in serif; calm sections with hairline rules; summit holds favourites */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1512);--ink:light-dark(#18211c,#ecf1ee);--soft:light-dark(#5d6762,#a7b3ad);--line:light-dark(#e3e6e2,#26312b);--card:light-dark(#f6f7f5,#141d18);--mist:light-dark(#f1f4f2,#111a16);--slate:light-dark(#3d5f7f,#93b2cf);--forest:light-dark(#22432f,#7fb394);--deep:#13261b;--brass:#b08d57;--serif:"Cormorant Garamond",Garamond,"Times New Roman",serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 16px/1.7 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+img{max-width:100%}
+b,strong{font-weight:500}
+h1,h2,h3{font-family:var(--serif);font-weight:500;letter-spacing:-.01em;line-height:1.05;margin:0;text-wrap:balance}
+.wrap{max-width:1080px;margin:0 auto;padding-inline:max(5vw,16px)}
+.band{padding-block:clamp(48px,6vw,96px)}
+.rt{display:block;width:100%;height:clamp(50px,7vw,90px);margin-bottom:-1px}
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap;min-height:66px}
+.mark{display:flex;align-items:center;gap:10px;font:600 24px var(--serif);text-decoration:none;margin-right:auto;letter-spacing:.01em}
+.mark svg{width:28px;height:22px;flex:none}
+.links{display:flex;gap:4px;flex-wrap:wrap}
+.links a{text-decoration:none;color:var(--soft);padding:10px 10px;font-size:15px;font-weight:400;border-bottom:1px solid transparent}
+.links a:hover,.links a:focus-visible{color:var(--ink);border-bottom-color:var(--brass)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 24px;border-radius:2px;font:500 15px Inter,sans-serif;text-decoration:none;border:1px solid var(--forest);background:var(--forest);color:#fff;cursor:pointer;transition:background .2s,color .2s}
+.btn:hover{background:transparent;color:var(--forest)}
+.btn.ghost{background:transparent;color:inherit;border-color:currentColor}
+.btn.ghost:hover{background:#fff;color:var(--deep);border-color:#fff}
+.btn.light{background:#fff;color:var(--deep);border-color:#fff}
+.btn.light:hover{background:transparent;color:#fff}
+:focus-visible{outline:2px solid var(--brass);outline-offset:3px}
+/* hero */
+.hero{position:relative;min-height:min(92svh,860px);background:var(--base);display:flex;overflow:hidden;align-items:center;color:#fff;padding-block:clamp(48px,7vw,96px) clamp(100px,12vw,160px)}
+.bgimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 72%}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(12,22,17,.78) 0%,rgba(12,22,17,.5) 48%,rgba(12,22,17,.12) 80%),linear-gradient(180deg,transparent 55%,#161c1a 100%)}
+.hero .wrap{position:relative;z-index:2;width:100%;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(28px,6vw,80px);align-items:center}
+.hi{font:italic 500 24px var(--serif);color:#e3cfa6;margin:0 0 12px}
+.hero h1{font-size:clamp(54px,9vw,104px);font-weight:500;line-height:.98}
+.rule{width:72px;height:1px;background:var(--brass);margin:28px 0}
+.tag{font-size:clamp(17px,1.8vw,19px);color:rgba(255,255,255,.86);max-width:30em;margin:0 0 32px}
+.ctas{display:flex;gap:14px;flex-wrap:wrap}
+.photo{margin:0;aspect-ratio:4/5;border-radius:240px 240px 4px 4px;overflow:hidden;outline:1px solid rgba(255,255,255,.7);outline-offset:10px;box-shadow:0 30px 60px rgba(0,0,0,.35)}
+.photo img{width:100%;height:100%;object-fit:cover;object-position:56% 30%;display:block}
+.hero .rt{position:absolute;z-index:2;left:0;right:0;bottom:0;color:var(--bg)}
+/* section heads */
+.head{display:flex;align-items:baseline;gap:18px;margin-bottom:14px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.head h2{font-size:clamp(40px,5.4vw,60px)}
+.alt{font:italic 500 19px var(--serif);color:var(--soft);margin-left:auto;white-space:nowrap}
+.lede{color:var(--soft);max-width:40em;margin:0 0 36px;font-size:17px}
+.head+:not(.lede){margin-top:36px}
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
+.about p{font-size:17px;margin:0 0 20px;max-width:38em}
+.about p:first-child{font:500 clamp(24px,2.6vw,30px)/1.35 var(--serif);color:var(--ink)}
+.about strong{color:var(--forest);font-style:italic}
+.facts{border-top:1px solid var(--ink);padding-top:6px;display:grid}
+.facts div{display:grid;gap:2px;padding:14px 0;border-bottom:1px solid var(--line)}
+.facts b{font-size:13px;color:var(--soft);font-weight:400}
+.facts span{font-weight:400;color:var(--ink)}
+/* shared section grounds */
+/* sections fade into one another: photos dissolve into a shared dark base at their edges */
+:root{--base:#161c1a;--fade:clamp(90px,12vw,170px)}
+.sky{background:linear-gradient(180deg,var(--base) 0,var(--mist) var(--fade),var(--mist) calc(100% - var(--fade)),var(--base) 100%);padding-block:calc(var(--fade) - 40px)}
+.ph{position:relative;overflow:hidden;color:#fff;background:var(--base)}
+.ph>.bgimg{-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 var(--fade),#000 calc(100% - var(--fade)),transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 var(--fade),#000 calc(100% - var(--fade)),transparent 100%)}
+.ph>.shade{-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 var(--fade),#000 calc(100% - var(--fade)),transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 var(--fade),#000 calc(100% - var(--fade)),transparent 100%)}
+.ph>.wrap.band{padding-block:calc(var(--fade) - 30px)}
+.ph>.shade{position:absolute;inset:0;z-index:1}
+.ph>.wrap{position:relative;z-index:2}
+.ph .head{border-bottom-color:rgba(255,255,255,.25)}
+/* sections set on a photo: muted image, light text */
+.bgimg.muted{filter:grayscale(.75) contrast(.82) brightness(.82) blur(1.5px);transform:scale(1.03)}
+.onphoto{--ink:#fff;--soft:rgba(255,255,255,.8);--line:rgba(255,255,255,.22);--forest:#e3cfa6;color:#fff}
+.onphoto p,.onphoto .facts span{text-shadow:0 1px 12px rgba(0,0,0,.35)}
+.onphoto .skills span{background:rgba(255,255,255,.08)}
+.ph .alt,.ph .lede,.ph .note{color:rgba(255,255,255,.78)}
+/* passions */
+.pass{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.4fr);gap:clamp(24px,4vw,48px);align-items:start}
+.pphoto{margin:0;position:sticky;top:96px;aspect-ratio:4/5;outline:1px solid var(--line);outline-offset:10px}
+.pphoto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 30%}
+.pgrid{display:grid;border-top:1px solid var(--ink)}
+.pcard{padding:26px 0;display:grid;grid-template-columns:44px minmax(0,1fr);gap:20px;align-items:start;border-bottom:1px solid var(--line)}
+.pcard svg{width:40px;height:40px;margin-top:4px}
+.pcard h3{font-size:32px;margin-bottom:10px}
+.pcard p{margin:0;color:var(--soft);font-size:16px}
+.pcard p.res{margin-top:12px;color:var(--ink);padding-left:14px;border-left:1px solid var(--brass)}
+.pcard p.res b{font:italic 500 18px var(--serif);color:var(--forest)}
+.from{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:14px;font-size:13px;color:var(--soft)}
+.from::before{content:"Drawn from";color:var(--ink);font-weight:500}
+.from span+span::before{content:"·";margin-right:14px;color:var(--brass)}
+/* projects */
+.proj{display:grid;gap:28px}
+.pc{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);background:var(--bg);color:var(--ink);border-radius:3px;overflow:hidden;box-shadow:0 20px 50px rgba(10,5,25,.3);transition:transform .3s}
+.pc:nth-child(even) .art{order:2}
+.pc:hover{transform:translateY(-4px)}
+.art{min-height:270px;position:relative}
+.art svg{position:absolute;inset:0;width:100%;height:100%}
+.pc .body{padding:clamp(24px,3vw,40px);display:flex;flex-direction:column;gap:10px}
+.pc h3{font-size:34px}
+.when{color:var(--brass);font:italic 500 18px var(--serif)}
+.pc ul{margin:4px 0 0;padding-left:18px;color:var(--soft)}
+.pc li{margin-bottom:6px}
+.pc li::marker{color:var(--brass)}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:10px}
+.tags span{font-size:13px;padding:3px 12px;border:1px solid var(--line);border-radius:2px;color:var(--soft)}
+.ghlink{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;margin-top:6px;font-size:14px;font-weight:500;color:var(--forest);text-decoration:none;border-bottom:1px solid var(--brass);padding-bottom:2px}.ghlink svg{width:16px;height:16px}.ghlink:hover{color:var(--brass)}
+.note{font-size:13px;margin:22px 0 0}
+svg text{font-family:Inter,sans-serif}
+svg .mono{font-family:"JetBrains Mono",Consolas,monospace}
+/* experience */
+.sublabel{font:italic 500 26px var(--serif);margin:0 0 12px;color:var(--soft)}
+.xp+.sublabel{margin-top:48px}
+.xp{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+.xp li{display:grid;grid-template-columns:60px minmax(0,1fr) auto;gap:22px;padding:26px 0;border-bottom:1px solid var(--line);align-items:start}
+.logo{width:60px;height:60px;border-radius:50%;display:grid;place-items:center;font:600 20px var(--serif);color:#fff;overflow:hidden;background:#fff;border:1px solid var(--line)}
+.logo img{width:100%;height:100%;object-fit:contain;display:block}
+.logo img.cover{object-fit:cover}
+.logo.txt{background:var(--forest);border:0}
+.xp h3{font-size:26px;line-height:1.15}
+.xp h3 small{display:block;font:400 15px Inter,sans-serif;color:var(--forest);margin-top:4px;letter-spacing:0}
+.xp p{margin:8px 0 0;color:var(--soft)}
+.xp .sub{display:block;margin-top:4px;font-size:14px;color:var(--soft)}
+.xp .sub b{color:var(--ink)}
+.dates{font:italic 500 18px var(--serif);color:var(--soft);white-space:nowrap;padding-top:4px}
+.skills{display:flex;flex-wrap:wrap;gap:8px;margin-top:32px}
+.skills span{font-size:14px;padding:5px 14px;border:1px solid var(--line);border-radius:2px;background:var(--bg)}
+/* experience: text and logo on the left, a photo filling each row on the right that fades into the text */
+.xcol .xp>li{position:relative;grid-template-columns:52px minmax(0,1fr);gap:18px;padding:30px 44% 30px 0;overflow:hidden}
+.xcol .logo{width:52px;height:52px;font-size:18px;position:relative;z-index:1}
+.xcol .xp>li>div{position:relative;z-index:1}
+.xcol .dates{display:block;font-size:17px;padding:0;margin-top:2px}
+.xshot{position:absolute;top:0;right:0;bottom:0;width:52%;height:100%;object-fit:cover;filter:saturate(.85) brightness(.9);-webkit-mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.35) 22%,#000 55%);mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.35) 22%,#000 55%);pointer-events:none}
+.xp ul.pts{margin:12px 0 0;padding-left:18px}
+.xp ul.pts li{display:list-item;padding:0;border:0;margin:0 0 8px;color:var(--soft);line-height:1.6}
+.xp ul.pts li::marker{color:var(--brass)}
+@media(max-width:900px){.xcol .xp>li{padding:210px 0 28px}.xshot{width:100%;height:190px;bottom:auto;-webkit-mask-image:linear-gradient(180deg,#000 55%,transparent 100%);mask-image:linear-gradient(180deg,#000 55%,transparent 100%)}}
+/* contact */
+.cgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;align-items:stretch;box-shadow:0 30px 70px rgba(0,0,0,.35)}
+.cphoto{margin:0;overflow:hidden;min-height:360px;position:relative}
+.cphoto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:40% 60%}
+.cphoto figcaption{position:absolute;left:18px;bottom:16px;color:#fff;font:italic 500 19px var(--serif);text-shadow:0 1px 8px rgba(0,0,0,.6)}
+.ccard{background:var(--bg);color:var(--ink);padding:clamp(28px,4vw,52px);display:flex;flex-direction:column;gap:16px}
+.ccard h2{font-size:clamp(38px,4.6vw,54px)}
+.ccard p{color:var(--soft);margin:0}
+.ccard .btn{align-self:flex-start}
+.rows{display:grid;margin-top:8px;border-top:1px solid var(--line)}
+.row{display:flex;align-items:center;gap:16px;padding:14px 2px;border-bottom:1px solid var(--line);text-decoration:none;min-height:60px}
+.row svg{flex:none;width:20px;height:20px;color:var(--brass)}
+.row b{display:block;font-size:13px;color:var(--soft);font-weight:400}
+.row span{overflow-wrap:anywhere;font-weight:400}
+a.row:hover span{color:var(--forest);text-decoration:underline;text-decoration-color:var(--brass);text-underline-offset:4px}
+.copy{margin-left:auto;flex:none;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:2px;min-height:40px;padding:0 14px;font:400 14px Inter,sans-serif;cursor:pointer}
+.copy:hover{border-color:var(--brass)}
+/* favourites: the summit */
+/* favourites: deliberately compact, about a quarter of a normal section */
+.summit .band{padding-block:20px 28px}
+.summit .head{margin-bottom:6px;padding-bottom:8px}
+.summit .head h2{font-size:32px}
+.summit .lede{font-size:14px;margin:0 0 14px}
+.favs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+.favs h3{font:italic 500 19px var(--serif);color:#e3cfa6;margin-bottom:8px}
+.shelf{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.cov{position:relative;border-radius:2px;overflow:hidden;width:48px;height:72px;box-shadow:0 6px 14px rgba(0,0,0,.45);transition:transform .3s}
+.it:hover .cov{transform:translateY(-3px)}
+.albums .cov{width:60px;height:60px}
+.cov img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
+.it{min-width:0}
+.it span{display:block;font:500 15px/1.1 var(--serif);margin-top:6px;color:#fff;overflow-wrap:anywhere}
+.it small{display:block;font-size:13px;line-height:1.25;color:rgba(255,255,255,.62)}
+footer{background:var(--base);color:rgba(255,255,255,.6);padding-block:26px 34px;font-size:14px;border-top:1px solid rgba(255,255,255,.1)}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+footer em{font:italic 500 17px var(--serif);color:#e3cfa6}
+/* altimeter rail */
+.rail{display:none}
+@media(min-width:900px){
+  html{scrollbar-width:none}
+  html::-webkit-scrollbar{display:none}
+  .wrap{padding-right:max(5vw,84px)}
+  .rail{display:block;position:fixed;z-index:30;right:10px;top:86px;bottom:20px;width:60px;user-select:none;touch-action:none}
+  .track{position:absolute;left:0;right:0;top:32px;bottom:12px;cursor:ns-resize}
+  .track svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+  .peakIcon{position:absolute;top:0;left:50%;transform:translateX(-50%);width:30px;height:24px}
+  .camp{position:absolute;left:50%;width:11px;height:11px;margin:-5.5px 0 0 -5.5px;border-radius:50%;border:2px solid var(--bg);background:var(--soft);padding:0;cursor:pointer;box-shadow:0 0 0 1px var(--line)}
+  .camp.on{background:var(--forest)}
+  .camp span{position:absolute;right:20px;top:50%;transform:translateY(-50%);white-space:nowrap;background:var(--bg);color:var(--ink);border:1px solid var(--line);font:italic 500 16px var(--serif);padding:3px 12px;border-radius:2px;opacity:0;pointer-events:none;transition:opacity .15s}
+  .rail:hover .camp span,.camp:focus-visible span{opacity:1}
+  .hiker{position:absolute;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:var(--brass);border:2px solid var(--bg);box-shadow:0 0 0 1px var(--brass),0 2px 8px rgba(0,0,0,.3);pointer-events:none}
+}
+@media(max-width:900px){nav .btn{display:none}}
+@media(max-width:820px){.about{grid-template-columns:1fr}.pass{grid-template-columns:1fr}.pphoto{position:relative;top:0;aspect-ratio:1;max-height:420px}.favs{grid-template-columns:1fr;gap:16px}.shelf{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:92px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}.it{scroll-snap-align:start}}
+@media(max-width:760px){.hero::before{background:linear-gradient(180deg,rgba(12,22,17,.35),rgba(12,22,17,.75))}.hero .wrap{grid-template-columns:1fr}.photo{max-width:230px;order:-1;aspect-ratio:1;border-radius:50%}.pc{grid-template-columns:1fr}.pc:nth-child(even) .art{order:0}.art{min-height:220px}.cgrid{grid-template-columns:1fr}.cphoto{min-height:240px}}
+@media(max-width:600px){.links{display:none}.xp li{grid-template-columns:46px minmax(0,1fr)}.logo{width:46px;height:46px;font-size:17px}.dates{grid-column:2;padding:0}.alt{display:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="peak" viewBox="0 0 36 28"><path d="M1 27 13 8l5 7 6-12 11 24Z" fill="var(--forest)"/><path d="M24 3l-3.8 7.6 2.2-1.1 1.6 1.6 1.6-1.6 2.2 1.1Z" fill="#fff"/><path d="M13 8l-2.8 4.4 1.7-.7 1.1 1.1 1.1-1.1 1.7.7Z" fill="#fff"/></symbol>
+    <symbol id="ridge" viewBox="0 0 1200 90" preserveAspectRatio="none"><path d="M0 90V50L90 22 170 46 270 8 370 44 450 24 560 56 660 14 760 46 850 20 950 50 1040 26 1130 48 1200 30V90Z" fill="currentColor" opacity=".45"/><path d="M0 90V70L130 44 240 66 360 36 480 72 610 46 740 74 870 42 990 70 1100 52 1200 64V90Z" fill="currentColor"/></symbol>
+  </defs>
+</svg>
+
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="mark" href="#home" aria-label="Rithik Harikumar, back to top">Rithik Harikumar</a>
+    <div class="links">
+      <a href="#about">About</a>
+      <a href="#passions">Passions</a>
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact">Contact</a>
+      <a href="#favourites">Favourites</a>
+    </div>
+    <a class="btn" href="#contact">Say hello</a>
+  </div>
+</nav>
+
+<header id="home" class="hero">
+  <img class="bgimg" src="img/mountain.png" alt="">
+  <div class="wrap">
+    <div>
+      <p class="hi">Hello, my name is</p>
+      <h1>Rithik Harikumar</h1>
+      <div class="rule"></div>
+      <p class="tag">Mathematics and business student at the University of Waterloo and Wilfrid Laurier University, heading into the technical side of things. Open, curious, and always looking for the next thing to figure out.</p>
+      <div class="ctas">
+        <a class="btn light" href="#projects">View my projects</a>
+        <a class="btn ghost" href="#about">More about me</a>
+      </div>
+    </div>
+    <figure class="photo"><img src="img/profile.webp" alt="Rithik standing on a rocky lookout above a forested mountain valley"></figure>
+  </div>
+</header>
+
+<main>
+<section id="about" class="ph onphoto">
+  <img class="bgimg muted" src="img/river-path.webp" alt="" style="object-position:center 45%">
+  <div class="shade" style="background:linear-gradient(90deg,rgba(14,20,18,.78) 0%,rgba(14,20,18,.62) 55%,rgba(14,20,18,.5) 100%)"></div>
+  <div class="wrap band">
+    <div class="head"><h2>About me</h2></div>
+    <div class="about">
+      <div>
+        <p>I'm a math and business double-degree student, and right now I'm setting out to explore the technical field: data, code, and the tools that turn information into decisions. If I had to describe myself in two words, they'd be <strong>open</strong> and <strong>curious</strong>.</p>
+        <p>One of my favourite things to do is explore something new, whether that's a rabbit hole into a piece of history, an album I've never heard before, or a movie everyone keeps telling me to watch. I'd rather say yes to the unfamiliar than stick to what I already know.</p>
+        <p>That same curiosity follows me into my education. I have a constant hunger to learn more about everything in front of me, and it's a big part of why I love data analysis. Any dataset can give a lot of information to whoever reads it, but it only really opens up to the person who knows how to analyse it: which trends to look for, how to look for them, and which formulas to use. Becoming that person is the climb I'm on.</p>
+      </div>
+      <aside class="facts" aria-label="Quick facts">
+        <div><b>Studying</b><span>BMath (Waterloo) and BBA (Laurier), co-op</span></div>
+        <div><b>Based in</b><span>Toronto and Waterloo, Ontario</span></div>
+        <div><b>Currently exploring</b><span>SQL, Power BI and data analysis</span></div>
+        <div><b>Favourite rabbit holes</b><span>History, music and movies</span></div>
+        <div><b>Looking for</b><span>Co-op roles in data, analytics and technology</span></div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section id="passions" class="sky">
+  <div class="wrap band">
+    <div class="head"><h2>Passions</h2></div>
+    <p class="lede">Four things I keep coming back to, where they started, and what they turn into.</p>
+    <div class="pass">
+      <figure class="pphoto"><img src="img/suit.webp" alt="Rithik in a navy suit walking down a curved staircase"></figure>
+      <div class="pgrid">
+        <article class="pcard">
+          <svg viewBox="0 0 40 40" fill="none" stroke="var(--forest)" stroke-width="1.5" aria-hidden="true"><path d="M5 35h30"/><path d="M9 35V24M17 35V17M25 35V20M33 35V9"/><path d="M6 19 15 12l8 4 11-10" stroke="var(--brass)"/></svg>
+          <div>
+            <h3>Data analysis</h3>
+            <p>A dataset only tells its full story to someone who knows how to read it. Probability and linear algebra at Waterloo gave me the tools, and I love using them: picking which trend to chase, choosing the right formula, and checking that the answer holds up.</p>
+            <p class="res"><b>What it leads to:</b> answers people can act on, like a dashboard that shows which budget categories run over, or a query that shows which kinds of loans default most.</p>
+            <div class="from"><span>University of Waterloo</span><span>SQL loan analysis</span><span>Power BI budget tracker</span></div>
+          </div>
+        </article>
+        <article class="pcard">
+          <svg viewBox="0 0 40 40" fill="none" stroke="var(--forest)" stroke-width="1.5" aria-hidden="true"><path d="M6 6h11v4a3 3 0 1 0 6 0V6h11v11h-4a3 3 0 1 0 0 6h4v11H23v-4a3 3 0 1 0-6 0v4H6V23h4a3 3 0 1 0 0-6H6Z"/><path d="M23 23h11v11H23Z" stroke="var(--brass)"/></svg>
+          <div>
+            <h3>Problem solving</h3>
+            <p>Math and computer science at Waterloo taught me to break a big, messy problem into pieces small enough to solve one at a time. The moment it finally clicks is my favourite part of any project.</p>
+            <p class="res"><b>What it leads to:</b> messy inputs turned into something usable, like taking a raw Spotify export and cleaning it into a dataset I could actually analyse, plus the habit of testing a solution before trusting it.</p>
+            <div class="from"><span>University of Waterloo</span><span>Spotify listening analysis</span><span>SQL loan analysis</span></div>
+          </div>
+        </article>
+        <article class="pcard">
+          <svg viewBox="0 0 40 40" fill="none" stroke="var(--forest)" stroke-width="1.5" aria-hidden="true"><rect x="5" y="4" width="21" height="28" rx="1"/><path d="M10 11h11M10 16h11M10 21h7"/><circle cx="26" cy="25" r="7" stroke="var(--brass)"/><path d="m31 30 5 5" stroke="var(--brass)"/></svg>
+          <div>
+            <h3>Research</h3>
+            <p>Business courses at Laurier, like financial accounting and microeconomics, pushed me to go to the source: the financial statements, the filings, the numbers behind a headline. Curiosity only counts if you check what you find.</p>
+            <p class="res"><b>What it leads to:</b> recommendations built on evidence instead of guesses, and the confidence to read a company's numbers and explain what they mean in plain words.</p>
+            <div class="from"><span>Wilfrid Laurier University</span></div>
+          </div>
+        </article>
+        <article class="pcard">
+          <svg viewBox="0 0 40 40" fill="none" stroke="var(--forest)" stroke-width="1.5" aria-hidden="true"><rect x="4" y="6" width="32" height="24" rx="1"/><rect x="8" y="10" width="10" height="8"/><path d="M22 11h10M22 15h7M8 23h24"/><path d="m24 37 11-11-3-3-11 11-1 4Z" stroke="var(--brass)"/></svg>
+          <div>
+            <h3>Design</h3>
+            <p>As youth coordinator at AKMG I learned that good information still has to look clear and inviting before anyone pays attention to it. So I think about layout, wording and visuals as much as the content itself.</p>
+            <p class="res"><b>What it leads to:</b> work people actually read, from clean attendance records to the post-event summaries I put together for AKMG's organising committee.</p>
+            <div class="from"><span>Association of Kerala Medical Graduates</span></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects" class="ph">
+  <img class="bgimg" src="img/buildings.webp" alt="" style="object-position:center 65%">
+  <div class="shade" style="background:linear-gradient(180deg,rgba(16,22,34,.45),rgba(16,22,34,.68))"></div>
+  <div class="wrap band">
+    <div class="head"><h2>Projects</h2></div>
+    <div class="proj">
+
+      <article class="pc">
+        <div class="art" style="background:#121614">
+          <svg viewBox="0 0 320 360" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+            <circle cx="38" cy="44" r="18" fill="#1ed760"/><path d="M32 34v20l16-10Z" fill="#121614"/>
+            <text x="66" y="41" fill="#fff" font-size="16" font-weight="600">Avg popularity by genre</text>
+            <text x="66" y="59" fill="#9fb0a8" font-size="11">Pivot table · Spotify Tracks dataset</text>
+            <g id="spBars"></g>
+            <g id="wave" fill="#1ed760"></g>
+          </svg>
+        </div>
+        <div class="body">
+          <span class="when">Personal project</span>
+          <h3>Spotify music data exploration</h3>
+          <ul>
+            <li>Cleaned a public Kaggle dataset of Spotify tracks in Excel, removing blank rows and duplicate listings so every comparison was built on reliable data.</li>
+            <li>Kept songs tagged under more than one genre, since that&rsquo;s real information rather than an error, and built separate genre-level and song-level sheets so neither analysis double-counted.</li>
+            <li>Used pivot tables, charts and colour scales to compare average popularity across genres, energy and danceability, including whether high-energy songs are actually more popular.</li>
+          </ul>
+          <div class="tags"><span>Excel</span><span>Data cleaning</span><span>Pivot tables</span><span>Charts</span></div>
+          <a class="ghlink" href="https://github.com/rtkmane/SPOTIFY-DATA-EXPLORATION" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.4 1.1 2.9.8.1-.7.4-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.6 0 0 .8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.3.2 2.3.1 2.6.6.7 1 1.6 1 2.7 0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2Z"/></svg> View on GitHub</a>
+        </div>
+      </article>
+
+      <article class="pc">
+        <div class="art" style="background:#1a2330">
+          <svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <rect x="24" y="22" width="352" height="216" rx="12" fill="#0f1620" stroke="#2c3a4c"/>
+            <circle cx="42" cy="38" r="4.5" fill="#ff6b5e"/><circle cx="56" cy="38" r="4.5" fill="#f5c04a"/><circle cx="70" cy="38" r="4.5" fill="#3fcf6b"/>
+            <text x="90" y="42" fill="#7d8ea3" font-size="10" class="mono">loans.sql</text>
+            <g font-size="12" class="mono">
+              <text x="40" y="72"><tspan fill="#c792ea">SELECT</tspan><tspan fill="#e6edf3"> grade, </tspan><tspan fill="#82aaff">COUNT</tspan><tspan fill="#e6edf3">(*) AS loans,</tspan></text>
+              <text x="58" y="90"><tspan fill="#82aaff">AVG</tspan><tspan fill="#e6edf3">(defaulted) AS default_rate</tspan></text>
+              <text x="40" y="108"><tspan fill="#c792ea">FROM</tspan><tspan fill="#e6edf3"> loans</tspan></text>
+              <text x="40" y="126"><tspan fill="#c792ea">GROUP BY</tspan><tspan fill="#e6edf3"> grade </tspan><tspan fill="#c792ea">ORDER BY</tspan><tspan fill="#e6edf3"> grade;</tspan></text>
+            </g>
+            <path d="M40 142h320" stroke="#2c3a4c"/>
+            <g id="sqlRows" font-size="11" class="mono"></g>
+          </svg>
+        </div>
+        <div class="body">
+          <span class="when">Personal project</span>
+          <h3>SQL loan analysis</h3>
+          <ul>
+            <li>Loaded a loan dataset into SQL and wrote queries to see which borrower and loan traits line up with defaults.</li>
+            <li>Used grouping, joins and aggregates to compare default rates across loan grades, income levels and loan purposes.</li>
+          </ul>
+          <div class="tags"><span>SQL</span><span>Loan data</span><span>Credit risk</span></div>
+          <a class="ghlink" href="https://github.com/rtkmane/SQL-LOAN-DEAFULT-ANALYSIS" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.4 1.1 2.9.8.1-.7.4-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.6 0 0 .8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.3.2 2.3.1 2.6.6.7 1 1.6 1 2.7 0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2Z"/></svg> View on GitHub</a>
+        </div>
+      </article>
+
+      <article class="pc">
+        <div class="art" style="background:#eef1ee">
+          <svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <rect x="20" y="18" width="360" height="224" rx="10" fill="#fff" stroke="#dde3df"/>
+            <rect x="20" y="18" width="360" height="30" rx="10" fill="#1f2a26"/><rect x="20" y="38" width="360" height="10" fill="#1f2a26"/>
+            <text x="34" y="38" fill="#fff" font-size="12" font-weight="600">Monthly budget</text>
+            <rect x="330" y="27" width="38" height="12" rx="6" fill="#f2c811"/>
+            <g id="kpis"></g>
+            <g id="donut" transform="translate(96 178)"></g>
+            <g id="cols"></g>
+          </svg>
+        </div>
+        <div class="body">
+          <span class="when">Personal project</span>
+          <h3>Power BI budget tracker</h3>
+          <ul>
+            <li>Built an interactive Power BI dashboard that tracks spending against a monthly budget.</li>
+            <li>Breaks spending down by category and month, and flags the categories that go over budget.</li>
+          </ul>
+          <div class="tags"><span>Power BI</span><span>Budgeting</span><span>Dashboards</span></div>
+          <a class="ghlink" href="https://github.com/rtkmane/PowerBi-Budget-Tracker" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.4 1.1 2.9.8.1-.7.4-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.6 0 0 .8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.3.2 2.3.1 2.6.6.7 1 1.6 1 2.7 0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2Z"/></svg> View on GitHub</a>
+        </div>
+      </article>
+    </div>
+    <p class="note">Project images are illustrations with sample figures, not real results.</p>
+  </div>
+</section>
+
+<section id="experience" class="ph onphoto">
+  <img class="bgimg" src="img/bridge.webp" alt="" style="object-position:center 50%;filter:saturate(.8)">
+  <div class="shade" style="background:linear-gradient(180deg,rgba(14,20,36,.74),rgba(14,20,36,.84))"></div>
+  <div class="wrap band">
+    <div class="head"><h2>Experience</h2></div>
+    <div class="xcol">
+      <div>
+
+        <h3 class="sublabel">Work and volunteering</h3>
+        <ul class="xp">
+          <li>
+            <img class="xshot" src="img/clinic-team.png" alt="">
+            <div class="logo txt" aria-hidden="true">UH</div>
+            <div>
+              <h3>Usha Harikumar's Clinic <small>Administrative and Financial Assistant</small></h3>
+              <span class="dates">Dec 2024 – Apr 2025</span>
+              <ul class="pts">
+                <li>Made monthly reporting faster and easier to check by building an Excel budget tracker that compared actual spending against budget and flagged over-budget categories automatically.</li>
+                <li>Kept the books accountant-ready by matching every invoice, receipt and supplier payment to its expense record and following up on anything that didn't line up.</li>
+                <li>Kept the front desk running smoothly by handling patient scheduling and billing questions, while protecting the confidentiality of patient and financial information.</li>
+                <li>Delivered reliable, on-time work through a busy school year by managing the role alongside high school coursework and my other commitments.</li>
+              </ul>
+            </div>
+          </li>
+          <li>
+            <img class="xshot" src="img/akmg-event.webp" alt="" style="object-position:center 40%">
+            <div class="logo"><img class="cover" src="img/logo-akmg.png" alt="Association of Kerala Medical Graduates logo"></div>
+            <div>
+              <h3>Association of Kerala Medical Graduates <small>Youth Coordinator</small></h3>
+              <span class="dates">Aug 2022 – Nov 2024</span>
+              <ul class="pts">
+                <li>Gave organisers accurate attendance numbers for 10+ community events by keeping a single Excel record of registrations and check-ins, and cleaning out duplicates and errors.</li>
+                <li>Showed the committee which programs brought people back by building pivot tables that compared attendance across events and highlighted repeat attendees.</li>
+                <li>Helped the committee plan the next event with real evidence by writing post-event summaries of attendance, feedback and volunteer hours.</li>
+                <li>Made events easier for younger members to join by coordinating youth volunteers and acting as the go-between for the youth group and the organising committee.</li>
+              </ul>
+            </div>
+          </li>
+        </ul>
+        <h3 class="sublabel">Education</h3>
+        <ul class="xp">
+          <li>
+            <img class="xshot" src="img/uw-campus.webp" alt="" style="object-position:30% center">
+            <div class="logo"><img src="img/logo-waterloo.png" alt="University of Waterloo logo"></div>
+            <div>
+              <h3>University of Waterloo <small>Bachelor of Mathematics, co-op</small></h3>
+              <span class="dates">Sept 2025 – Apr 2030</span>
+              <ul class="pts">
+                <li>Building the quantitative half of my double degree, with coursework in Introduction to Computer Science, Probability and Linear Algebra.</li>
+                <li>Turning theory into practice by applying probability and programming from class to my SQL loan analysis and Power BI budget projects.</li>
+                <li>Learning to break hard problems into clear, provable steps through weekly proofs and programming assignments.</li>
+              </ul>
+            </div>
+          </li>
+          <li>
+            <img class="xshot" src="img/wlu-campus.webp" alt="" style="object-position:25% center">
+            <div class="logo"><img class="cover" src="img/logo-laurier.png" alt="Wilfrid Laurier University Golden Hawks logo"></div>
+            <div>
+              <h3>Wilfrid Laurier University <small>Bachelor of Business Administration, co-op</small></h3>
+              <span class="dates">Sept 2025 – Apr 2030</span>
+              <ul class="pts">
+                <li>Earned the Laurier Entrance Scholarship (2025) for a 93% admission average.</li>
+                <li>Learning how businesses actually measure performance through Financial Accounting and Microeconomics.</li>
+                <li>Pairing that business lens with my Waterloo math, so the numbers I analyse always connect back to a real decision.</li>
+              </ul>
+            </div>
+          </li>
+        </ul>
+        <div class="skills">
+          <span>Excel (pivot tables, XLOOKUP, charts)</span><span>SQL</span><span>Power BI</span><span>Google Sheets</span><span>PowerPoint</span><span>Generative AI tools</span><span>Kaggle: Intro to SQL (2026)</span><span>Presentations</span><span>Mentorship</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact ph">
+  <img class="bgimg" src="img/sunset.webp" alt="" style="object-position:center 40%">
+  <div class="shade" style="background:linear-gradient(180deg,rgba(40,20,60,.35),rgba(20,10,30,.6))"></div>
+  <div class="wrap band">
+    <div class="cgrid">
+      <figure class="cphoto"><img src="img/garden.webp" alt="Sunlit lawn with palm trees and a hibiscus bush beside a lake"></figure>
+      <div class="ccard">
+        <h2>Let's connect</h2>
+        <p>I'm looking for co-op roles in data, analytics and technology. If you're hiring, or would simply like to trade music, film or history recommendations, I'd be glad to hear from you.</p>
+        <a class="btn" href="mailto:hari2104@mylaurier.ca">Send me an email</a>
+        <div class="rows">
+          <div class="row">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="m4 7 8 6 8-6"/></svg>
+            <div><b>Email</b><span>hari2104@mylaurier.ca</span></div>
+            <button class="copy" id="copyMail" type="button">Copy</button>
+          </div>
+          <a class="row" href="https://www.linkedin.com/in/rithik-harikumar-25583824a" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.5 3.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4ZM3 9h3v12H3zM9 9h3v1.7c.5-.9 1.7-2 3.6-2 3.4 0 4.4 2.2 4.4 5.3V21h-3v-6.2c0-1.6-.3-3-2.1-3-1.9 0-2.9 1.2-2.9 3V21H9z"/></svg>
+            <div><b>LinkedIn</b><span>in/rithik-harikumar</span></div>
+          </a>
+          <a class="row" href="https://github.com/rtkmane" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.4 1.1 2.9.8.1-.7.4-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.6 0 0 .8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.3.2 2.3.1 2.6.6.7 1 1.6 1 2.7 0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2Z"/></svg>
+            <div><b>GitHub</b><span>github.com/rtkmane</span></div>
+          </a>
+          <div class="row">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 21s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="9" r="2.5"/></svg>
+            <div><b>Based in</b><span>Toronto and Waterloo, Ontario</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="favourites" class="summit ph">
+  <img class="bgimg" src="img/aerial.webp" alt="" style="object-position:center 35%">
+  <div class="shade" style="background:linear-gradient(180deg,rgba(11,28,18,.35),rgba(11,28,18,.8) 60%)"></div>
+  <div class="wrap band">
+    <div class="head"><h2>Favourites</h2></div>
+    <p class="lede">What's on repeat when I'm not looking at a spreadsheet.</p>
+    <div class="favs">
+      <div>
+        <h3>Films</h3>
+        <div class="shelf">
+          <div class="it"><div class="cov" style="background:#3b3b3b"><img src="img/favs/sound-of-metal.jpeg" alt="Sound of Metal poster"></div><span>Sound of Metal</span><small>Darius Marder · 2019</small></div>
+          <div class="it"><div class="cov" style="background:#2f5f8a"><img src="img/favs/3-idiots.jpg" alt="3 Idiots poster"></div><span>3 Idiots</span><small>Rajkumar Hirani · 2009</small></div>
+          <div class="it"><div class="cov" style="background:#0b1830"><img src="img/favs/interstellar.jpg" alt="Interstellar poster"></div><span>Interstellar</span><small>Christopher Nolan · 2014</small></div>
+          <div class="it"><div class="cov" style="background:#8fb8d8"><img src="img/favs/forrest-gump.jpg" alt="Forrest Gump poster"></div><span>Forrest Gump</span><small>Robert Zemeckis · 1994</small></div>
+          <div class="it"><div class="cov" style="background:#061a0c"><img src="img/favs/the-matrix.png" alt="The Matrix poster"></div><span>The Matrix</span><small>The Wachowskis · 1999</small></div>
+        </div>
+      </div>
+      <div class="albums">
+        <h3>Albums</h3>
+        <div class="shelf">
+          <div class="it"><div class="cov" style="background:#3a2a4a"><img src="img/favs/live-love-asap.jpg" alt="Live.Love.A$AP cover"></div><span>Live.Love.A$AP</span><small>A$AP Rocky · 2011</small></div>
+          <div class="it"><div class="cov" style="background:#1c1c1c"><img src="img/favs/discovery.jpg" alt="Discovery cover"></div><span>Discovery</span><small>Daft Punk · 2001</small></div>
+          <div class="it"><div class="cov" style="background:#2a1d12"><img src="img/favs/4eva.jpg" alt="4eva Is a Mighty Long Time cover"></div><span>4eva Is a Mighty Long Time</span><small>Big K.R.I.T. · 2017</small></div>
+          <div class="it"><div class="cov" style="background:#1d3b6b"><img src="img/favs/cosmogramma.jpg" alt="Cosmogramma cover"></div><span>Cosmogramma</span><small>Flying Lotus · 2010</small></div>
+          <div class="it"><div class="cov" style="background:#0f2236"><img src="img/favs/whats-going-on.jpg" alt="What's Going On cover"></div><span>What's Going On</span><small>Marvin Gaye · 1971</small></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Rithik Harikumar · University of Waterloo and Wilfrid Laurier University</span>
+    <em>Always exploring the next trail</em>
+  </div>
+</footer>
+
+<aside class="rail" id="rail" aria-label="Page altimeter">
+  <svg class="peakIcon" aria-hidden="true"><use href="#peak"/></svg>
+  <div class="track" id="track">
+    <svg viewBox="0 0 40 1000" preserveAspectRatio="none" aria-hidden="true">
+      <defs><clipPath id="climbed"><rect id="climbedR" x="-10" y="1000" width="60" height="0"/></clipPath></defs>
+      <polyline id="trailBg" fill="none" stroke="var(--soft)" stroke-opacity=".45" stroke-width="1.5" vector-effect="non-scaling-stroke" stroke-dasharray="2 5" stroke-linecap="round"/>
+      <polyline id="trailFg" fill="none" stroke="var(--brass)" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round" clip-path="url(#climbed)"/>
+    </svg>
+    <div id="camps"></div>
+    <div class="hiker" id="hiker"></div>
+  </div>
+</aside>
+
+<script>
+{
+  const $ = id => document.getElementById(id);
+
+  // missing cover photos fall back to the plain tile underneath
+  for (const im of document.querySelectorAll(".cov img")) {
+    const drop = () => im.remove();
+    if (im.complete && im.naturalWidth === 0) drop(); else im.addEventListener("error", drop);
+  }
+
+  // spotify art: sample genre bars and energy-level columns
+  const sp = [["Genre one", 1.0], ["Genre two", .86], ["Genre three", .74], ["Genre four", .6], ["Genre five", .47]];
+  $("spBars").innerHTML = sp.map(([n, v], i) =>
+    `<text x="20" y="${104 + i * 30}" fill="#cfd8d3" font-size="13">${n}</text>
+     <rect x="112" y="${92 + i * 30}" width="${(190 * v).toFixed(0)}" height="16" rx="8" fill="#1ed760" opacity="${1 - i * .14}"/>`).join("");
+  $("wave").innerHTML = `<text x="20" y="262" fill="#cfd8d3" font-size="13">Popularity by energy level</text>
+     <text x="302" y="262" fill="#9fb0a8" font-size="10" text-anchor="end">Sample figures</text>` +
+    [["Low", 40], ["Medium", 56], ["High", 48]].map(([n, h], i) =>
+    `<rect x="${32 + i * 96}" y="${326 - h}" width="64" height="${h}" rx="3" opacity="${.45 + i * .2}"/>
+     <text x="${64 + i * 96}" y="344" fill="#9fb0a8" font-size="11" text-anchor="middle">${n}</text>`).join("");
+  // sql art: sample result rows
+  const rows = [["A", "1,204", .06], ["B", "1,876", .11], ["C", "1,431", .17], ["D", "862", .24]];
+  $("sqlRows").innerHTML = `<text x="40" y="160" fill="#7d8ea3">grade  loans   default_rate</text>` + rows.map(([g, n, r], i) =>
+    `<text x="40" y="${180 + i * 16}" fill="#e6edf3">${g}</text><text x="86" y="${180 + i * 16}" fill="#e6edf3">${n}</text>
+     <rect x="156" y="${171 + i * 16}" width="${(r * 700).toFixed(0)}" height="10" rx="3" fill="#82aaff" opacity=".8"/>
+     <text x="${164 + r * 700}" y="${180 + i * 16}" fill="#f5c04a">${Math.round(r * 100)}%</text>`).join("");
+
+  // power bi art: kpi tiles, donut, monthly columns
+  const kpi = [["Spent", "$1,840"], ["Budget", "$2,100"], ["Left", "$260"]];
+  $("kpis").innerHTML = kpi.map(([l, v], i) =>
+    `<rect x="${34 + i * 114}" y="60" width="104" height="48" rx="8" fill="#f4f6f4"/>
+     <text x="${44 + i * 114}" y="78" fill="#6b7570" font-size="10">${l}</text>
+     <text x="${44 + i * 114}" y="99" fill="#1f2a26" font-size="16" font-weight="700">${v}</text>`).join("");
+  const parts = [[.34, "#22432f"], [.22, "#3d5f7f"], [.18, "#b08d57"], [.14, "#f2c811"], [.12, "#b9c6bf"]];
+  let a0 = -Math.PI / 2;
+  $("donut").innerHTML = parts.map(([p, c]) => {
+    const a1 = a0 + p * 2 * Math.PI, r = 44;
+    const d = `M${(r * Math.cos(a0)).toFixed(1)} ${(r * Math.sin(a0)).toFixed(1)}A${r} ${r} 0 ${p > .5 ? 1 : 0} 1 ${(r * Math.cos(a1)).toFixed(1)} ${(r * Math.sin(a1)).toFixed(1)}`;
+    a0 = a1;
+    return `<path d="${d}" fill="none" stroke="${c}" stroke-width="18"/>`;
+  }).join("") + `<text x="0" y="5" text-anchor="middle" font-size="13" font-weight="700" fill="#1f2a26">88%</text>`;
+  const mon = [.62, .78, .7, .95, .74, .86];
+  $("cols").innerHTML = mon.map((v, i) =>
+    `<rect x="${200 + i * 28}" y="${226 - v * 96}" width="18" height="${(v * 96).toFixed(0)}" rx="3" fill="${v > .9 ? "#b08d57" : "#3d5f7f"}"/>`).join("")
+    + `<path d="M192 140h174" stroke="#b08d57" stroke-dasharray="4 4"/><text x="366" y="134" text-anchor="end" font-size="10" fill="#6b7570">Budget line</text>`;
+
+  // altimeter rail: a switchback trail you climb as you scroll; drag or click to move
+  const track = $("track"), hiker = $("hiker"), climbedR = $("climbedR");
+  let seed = 5;
+  const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+  const pts = [];
+  for (let i = 0; i <= 24; i++) pts.push([i % 2 ? 12 + rnd() * 6 : 22 + rnd() * 6, 1000 - i * (1000 / 24)]);
+  pts[24][0] = 20;
+  const ptStr = pts.map(p => p.join(",")).join(" ");
+  $("trailBg").setAttribute("points", ptStr);
+  $("trailFg").setAttribute("points", ptStr);
+  const xAt = y => {
+    for (let i = 0; i < pts.length - 1; i++) {
+      const [x1, y1] = pts[i], [x2, y2] = pts[i + 1];
+      if (y <= y1 && y >= y2) return x1 + (x2 - x1) * (y1 - y) / (y1 - y2);
+    }
+    return 20;
+  };
+  const camps = [["home", "Home"], ["about", "About"], ["passions", "Passions"], ["projects", "Projects"], ["experience", "Experience"], ["contact", "Contact"], ["favourites", "Favourites"]];
+  const maxScroll = () => Math.max(1, document.documentElement.scrollHeight - innerHeight);
+  let campPos = [];
+  const placeCamps = () => {
+    campPos = camps.map(([id]) => Math.min(1, Math.max(0, ($(id).offsetTop - 72) / maxScroll())));
+    $("camps").innerHTML = camps.map(([id, n], i) => {
+      const y = (1 - campPos[i]) * 1000;
+      return `<button class="camp" type="button" data-id="${id}" style="top:${(100 - campPos[i] * 100).toFixed(2)}%;left:${(xAt(y) / 40 * 100).toFixed(1)}%"><span>${n}</span></button>`;
+    }).join("");
+    update();
+  };
+  const update = () => {
+    const p = Math.min(1, Math.max(0, scrollY / maxScroll()));
+    const y = (1 - p) * 1000;
+    hiker.style.top = `${(100 - p * 100).toFixed(2)}%`;
+    hiker.style.left = `${(xAt(y) / 40 * 100).toFixed(1)}%`;
+    climbedR.setAttribute("y", y.toFixed(1));
+    climbedR.setAttribute("height", (1000 - y + 10).toFixed(1));
+    let cur = 0;
+    campPos.forEach((c, i) => { if (p >= c - .01) cur = i; });
+    document.querySelectorAll(".camp").forEach((b, i) => b.classList.toggle("on", i <= cur));
+  };
+  const jump = e => {
+    const r = track.getBoundingClientRect();
+    const p = 1 - Math.min(1, Math.max(0, (e.clientY - r.top) / r.height));
+    window.scrollTo({top: p * maxScroll(), behavior: "instant"});
+  };
+  let dragging = false;
+  track.addEventListener("pointerdown", e => {
+    const camp = e.target.closest(".camp");
+    if (camp) { $(camp.dataset.id).scrollIntoView({behavior: "smooth"}); return; }
+    dragging = true; track.setPointerCapture(e.pointerId); jump(e);
+  });
+  track.addEventListener("pointermove", e => { if (dragging) jump(e); });
+  track.addEventListener("pointerup", () => { dragging = false; });
+  $("camps").addEventListener("keydown", e => {
+    const camp = e.target.closest(".camp");
+    if (camp && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); $(camp.dataset.id).scrollIntoView({behavior: "smooth"}); }
+  });
+  addEventListener("scroll", update, {passive: true});
+  const ro = new ResizeObserver(placeCamps);
+  ro.observe(document.body);
+
+  const btn = $("copyMail");
+  btn.addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText("hari2104@mylaurier.ca"); btn.textContent = "Copied"; }
+    catch (e) { btn.textContent = "Select to copy"; }
+    setTimeout(() => btn.textContent = "Copy", 1800);
+  });
+}
+</script>
+</body>
+</html>
